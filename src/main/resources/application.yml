@@ -1,0 +1,30 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: false
+  datasource:
+    hikari:
+      maximum-pool-size: 550
+      minimum-idle: 10
+
+experiment:
+  thread-counts:
+    - 10
+    - 50
+    - 100
+    - 200
+    - 500
+  operations-per-thread: 1
+  warmup-rounds: 3
+  initial-stock-quantity: 10000
+  decrease-amount: 1
+  retry:
+    max-retries: 50
+    initial-delay-ms: 1
+    max-delay-ms: 100
+  results-dir: ./results
